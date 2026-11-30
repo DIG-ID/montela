@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.64.1] — 2026-11-30
+
+### Changed
+- Theme Settings: the two Sticky CTA switches sit side by side.
+
 ## [1.64.0] — 2026-11-30
 
 ### Added
