@@ -111,3 +111,31 @@ function montela_header_dark_body_class( $classes ) {
 }
 
 add_filter( 'body_class', 'montela_header_dark_body_class' );
+
+/**
+ * Mailchimp for WP: the hidden honeypot label in formal German ("Sie").
+ *
+ * The site's German is de_DE, WordPress's informal variant ("du"), and the
+ * plugin has no de_CH translation (only de_DE and de_DE_formal), so switching
+ * the locale would leave the newsletter form in English. This one string is
+ * replaced instead. The label is hidden (display: none), but it is in the
+ * page source. Only for German: English and French stay as translated.
+ *
+ * Runs on gettext_mailchimp-for-wp, which only fires for that plugin's
+ * strings — not on every string of the page, as gettext does.
+ *
+ * @since 1.64.4
+ *
+ * @param string $translation Translated text.
+ * @param string $text        Original (English) text.
+ * @return string
+ */
+function montela_mc4wp_formal_honeypot( $translation, $text ) {
+	if ( "Leave this field empty if you're human:" === $text && str_starts_with( determine_locale(), 'de' ) ) {
+		return 'Wenn Sie ein Mensch sind, lassen Sie das Feld leer:';
+	}
+
+	return $translation;
+}
+
+add_filter( 'gettext_mailchimp-for-wp', 'montela_mc4wp_formal_honeypot', 10, 2 );

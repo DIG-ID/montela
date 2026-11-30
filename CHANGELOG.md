@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.64.4] — 2026-11-30
+
+### Fixed
+- Newsletter form: the hidden anti-spam label is now in formal German ("Sie").
+
 ## [1.64.3] — 2026-11-30
 
 ### Changed
