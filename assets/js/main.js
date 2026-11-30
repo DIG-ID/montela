@@ -283,6 +283,16 @@ function initLangSwitcher() {
 // card above it with `.is-open`. Also closes on Esc and on a click outside.
 // While the footer is on screen the whole thing hides (`.is-hidden`) and
 // closes, so it never covers the footer's links.
+//
+// "Open on arrival" (Theme Settings, data-open-on-load): the card starts open
+// on the first page of a visit — once per tab session, so it doesn't pop up
+// again on every page — and closes when the visitor scrolls. It opens after
+// the toggle's page-intro entrance (_page-intro.sass), so the card never shows
+// before its button. Once the visitor uses the toggle, scrolling no longer
+// closes it.
+const STICKY_CTA_SEEN_KEY = 'montela-sticky-cta-seen';
+const STICKY_CTA_SCROLL_CLOSE = 40; // px of scroll that close the card
+
 function initStickyCta() {
   const cta = document.querySelector('[data-sticky-cta]');
   if (!cta) {
@@ -332,6 +342,57 @@ function initStickyCta() {
       }
     }).observe(footer);
   }
+
+  if ('openOnLoad' in cta.dataset) {
+    openStickyCtaOnArrival(cta, toggle, setOpen, isOpen);
+  }
+}
+
+function openStickyCtaOnArrival(cta, toggle, setOpen, isOpen) {
+  // Storage can be blocked (private mode, site data off): then it opens on
+  // every page, which is still the behaviour asked for.
+  try {
+    if (sessionStorage.getItem(STICKY_CTA_SEEN_KEY)) {
+      return;
+    }
+    sessionStorage.setItem(STICKY_CTA_SEEN_KEY, '1');
+  } catch (e) {
+    // Ignore.
+  }
+
+  const startY = window.scrollY;
+  let active = true;
+
+  const stop = () => {
+    active = false;
+    window.removeEventListener('scroll', onScroll);
+    toggle.removeEventListener('click', stop);
+  };
+
+  function onScroll() {
+    if (Math.abs(window.scrollY - startY) > STICKY_CTA_SCROLL_CLOSE) {
+      const wasOpen = isOpen();
+      stop();
+      if (wasOpen) {
+        setOpen(false);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // The visitor took over: their choice stands.
+  toggle.addEventListener('click', stop);
+
+  // Scrolled away before the entrance ended: stays closed.
+  const entrance = typeof toggle.getAnimations === 'function' ? toggle.getAnimations() : [];
+  Promise.all(entrance.map((animation) => animation.finished))
+    .catch(() => {})
+    .then(() => {
+      // Not while the footer is on screen (short pages): the CTA is hidden.
+      if (active && !cta.classList.contains('is-hidden')) {
+        setOpen(true);
+      }
+    });
 }
 
 // =============================================================================

@@ -106,6 +106,36 @@
             "ui_off_text": ""
         },
         {
+            "key": "field_options_sticky_cta_open_on_load",
+            "label": "Open on arrival",
+            "name": "sticky_cta_open_on_load",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "On: the card starts open on the first page of a visit and closes when the visitor scrolls. Off: closed until the button is clicked.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_options_sticky_cta_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 1,
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_options_sticky_cta_title",
             "label": "Title",
             "name": "sticky_cta_title",
@@ -1457,6 +1487,6 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795515274,
+    "modified": 1796048918,
     "acfml_field_group_mode": "advanced"
 }

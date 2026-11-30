@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.64.0] — 2026-11-30
+
+### Added
+- Sticky CTA: "Open on arrival" option in the Theme Settings — the card starts open on the first page of a visit and closes when the visitor scrolls. Off by default (unchanged behaviour).
+
 ## [1.63.10] — 2026-11-26
 
 ### Changed

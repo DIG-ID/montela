@@ -10,6 +10,9 @@
  * Fields: Theme Settings → Sticky CTA (sticky_cta_enabled, sticky_cta_title,
  * sticky_cta_text, sticky_cta_link). Nothing is printed when the switch is
  * off (since 1.48.0; never saved = on), or without a title or a button.
+ * "Open on arrival" (sticky_cta_open_on_load, since 1.64.0) adds
+ * data-open-on-load: the card starts open on the first page of a visit and
+ * closes on the first scroll (main.js).
  * Figma: closed 5594:17195, open 5426:5271.
  *
  * @package montela
@@ -39,13 +42,14 @@ if ( ! $cta_title && ! $cta_url ) {
 $cta_link_title = ! empty( $cta_link['title'] ) ? $cta_link['title'] : $cta_title;
 $cta_target     = ( is_array( $cta_link ) && ! empty( $cta_link['target'] ) ) ? $cta_link['target'] : '';
 $cta_name       = wp_strip_all_tags( $cta_title ? $cta_title : $cta_link_title );
+$cta_auto_open  = (bool) get_field( 'sticky_cta_open_on_load', 'option' );
 
 /* translators: %s: sticky call-to-action title. */
 $cta_label_open = sprintf( __( 'Öffnen: %s', 'montela' ), $cta_name );
 /* translators: %s: sticky call-to-action title. */
 $cta_label_close = sprintf( __( 'Schliessen: %s', 'montela' ), $cta_name );
 ?>
-<aside class="sticky-cta" aria-label="<?php echo esc_attr( $cta_name ); ?>" data-sticky-cta>
+<aside class="sticky-cta" aria-label="<?php echo esc_attr( $cta_name ); ?>" data-sticky-cta<?php echo $cta_auto_open ? ' data-open-on-load' : ''; ?>>
 	<div id="sticky-cta-panel" class="sticky-cta__panel">
 		<?php if ( $cta_title ) : ?>
 			<?php // Not a heading: the card repeats on every page and stays out of its outline. ?>
