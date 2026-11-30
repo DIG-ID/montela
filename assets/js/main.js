@@ -290,7 +290,7 @@ function initLangSwitcher() {
 // another — and closes when the visitor scrolls. It opens after the toggle's
 // page-intro entrance (_page-intro.sass), so the card never shows before its
 // button. Once the visitor uses the toggle, scrolling no longer closes it.
-const STICKY_CTA_SCROLL_CLOSE = 40; // px of scroll that close the card
+const STICKY_CTA_SCROLL_CLOSE = 200; // px of scroll that close the card (40 until 1.64.3)
 
 function initStickyCta() {
   const cta = document.querySelector('[data-sticky-cta]');

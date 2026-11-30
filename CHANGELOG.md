@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.64.3] — 2026-11-30
+
+### Changed
+- Sticky CTA "Open on arrival": the card closes after 200px of scroll instead of 40px.
+
 ## [1.64.2] — 2026-11-30
 
 ### Changed
