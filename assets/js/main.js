@@ -285,12 +285,11 @@ function initLangSwitcher() {
 // closes, so it never covers the footer's links.
 //
 // "Open on arrival" (Theme Settings, data-open-on-load): the card starts open
-// on the first page of a visit — once per tab session, so it doesn't pop up
-// again on every page — and closes when the visitor scrolls. It opens after
-// the toggle's page-intro entrance (_page-intro.sass), so the card never shows
-// before its button. Once the visitor uses the toggle, scrolling no longer
-// closes it.
-const STICKY_CTA_SEEN_KEY = 'montela-sticky-cta-seen';
+// when the visitor arrives from outside the site (search, a link, the address
+// typed) or reloads the page — not when moving from one page of the site to
+// another — and closes when the visitor scrolls. It opens after the toggle's
+// page-intro entrance (_page-intro.sass), so the card never shows before its
+// button. Once the visitor uses the toggle, scrolling no longer closes it.
 const STICKY_CTA_SCROLL_CLOSE = 40; // px of scroll that close the card
 
 function initStickyCta() {
@@ -348,16 +347,26 @@ function initStickyCta() {
   }
 }
 
-function openStickyCtaOnArrival(cta, toggle, setOpen, isOpen) {
-  // Storage can be blocked (private mode, site data off): then it opens on
-  // every page, which is still the behaviour asked for.
+// Reload, or a referrer from another site (or none). www and bare domain count
+// as the same site.
+function isStickyCtaArrival() {
+  const navigation = performance.getEntriesByType?.('navigation')[0];
+  if (navigation && navigation.type === 'reload') {
+    return true;
+  }
+
+  const bareHost = (host) => host.replace(/^www\./, '');
   try {
-    if (sessionStorage.getItem(STICKY_CTA_SEEN_KEY)) {
-      return;
-    }
-    sessionStorage.setItem(STICKY_CTA_SEEN_KEY, '1');
+    return bareHost(new URL(document.referrer).hostname) !== bareHost(window.location.hostname);
   } catch (e) {
-    // Ignore.
+    // No referrer (address typed, bookmark, referrer stripped): an arrival.
+    return true;
+  }
+}
+
+function openStickyCtaOnArrival(cta, toggle, setOpen, isOpen) {
+  if (!isStickyCtaArrival()) {
+    return;
   }
 
   const startY = window.scrollY;

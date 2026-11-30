@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.64.2] — 2026-11-30
+
+### Changed
+- Sticky CTA "Open on arrival": the card opens when the visitor arrives from outside the site or reloads the page, not when moving between pages of the site.
+
 ## [1.64.1] — 2026-11-30
 
 ### Changed

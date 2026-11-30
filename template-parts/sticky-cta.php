@@ -11,8 +11,8 @@
  * sticky_cta_text, sticky_cta_link). Nothing is printed when the switch is
  * off (since 1.48.0; never saved = on), or without a title or a button.
  * "Open on arrival" (sticky_cta_open_on_load, since 1.64.0) adds
- * data-open-on-load: the card starts open on the first page of a visit and
- * closes on the first scroll (main.js).
+ * data-open-on-load: the card starts open when the visitor arrives from
+ * outside the site or reloads, and closes on the first scroll (main.js).
  * Figma: closed 5594:17195, open 5426:5271.
  *
  * @package montela

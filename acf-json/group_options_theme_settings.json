@@ -111,7 +111,7 @@
             "name": "sticky_cta_open_on_load",
             "aria-label": "",
             "type": "true_false",
-            "instructions": "On: the card starts open on the first page of a visit and closes when the visitor scrolls. Off: closed until the button is clicked.",
+            "instructions": "On: the card starts open when the visitor arrives from outside the site or reloads the page, and closes when the visitor scrolls. Off: closed until the button is clicked.",
             "required": 0,
             "conditional_logic": [
                 [
@@ -1487,6 +1487,6 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796049261,
+    "modified": 1796049674,
     "acfml_field_group_mode": "advanced"
 }
