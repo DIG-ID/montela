@@ -59,10 +59,10 @@
     display: none
   &:focus-visible
     @apply outline outline-2 -outline-offset-4 outline-montela-mustard
-  // Open: the question and the icon go to the top; no minimum height, so
-  // the answer follows 18px under the question (the summary's padding).
-  .section-faq__item[open] &
-    @apply items-start min-h-0 md:min-h-0 md:pt-9 xl:min-h-0 xl:pt-[27px]
+  // Open: the summary keeps its closed geometry, so the question and the
+  // icon stay put and only the answer appears (Bruno, 2026-12-03). The
+  // Figma open frames move the question to the top (pt 36 tablet, 27
+  // desktop) — dropped; the answer's margin keeps the gap drawn there.
 
 .section-faq__question-text
   @apply max-w-[246px] font-primary font-bold tracking-[0.5px] text-[0.75rem] leading-[1.25rem] md:max-w-[425px] md:text-[1.125rem] md:leading-[1.75rem] xl:max-w-[578px] xl:text-[1rem] xl:leading-[1.75rem] 2xl:text-[1.125rem] 2xl:leading-[1.875rem]
@@ -88,7 +88,44 @@
   .section-faq__item[open] &::after
     @apply opacity-100 rotate-0 scale-100
 
+// margin-top: the gap from the question's last line to the answer as in the
+// Figma open frames (26 / 28 / 43px), now that the summary keeps its
+// closed height (64 / 80 / 100px, question centred).
 .section-faq__answer
-  @apply px-3 pb-[27px] max-w-[270px] font-primary font-light tracking-[0.5px] text-[0.875rem] leading-[1.375rem] md:-mt-[6px] md:px-[35px] md:pb-9 md:max-w-[495px] md:text-[1.125rem] md:leading-[1.5625rem] xl:mt-0 xl:pb-[73px] xl:max-w-[648px] xl:text-[0.9375rem] xl:leading-[1.5625rem]
+  @apply mt-1 px-3 pb-[27px] max-w-[270px] font-primary font-light tracking-[0.5px] text-[0.875rem] leading-[1.375rem] md:mt-[2px] md:px-[35px] md:pb-9 md:max-w-[495px] md:text-[1.125rem] md:leading-[1.5625rem] xl:mt-[7px] xl:pb-[73px] xl:max-w-[648px] xl:text-[0.9375rem] xl:leading-[1.5625rem] 2xl:mt-[6px]
   p
     @apply mb-3 last:mb-0
+  // Rich answers (guest folder — WYSIWYG): bold, links, lists. List markers
+  // are stripped site-wide in _base-styles; put back for the editor's lists.
+  strong, b
+    @apply font-bold
+  a
+    @apply underline underline-offset-2 hover:no-underline
+  ul,
+  ol
+    @apply mb-3 last:mb-0 pl-[18px]
+    list-style-position: outside
+  ul
+    list-style-type: disc
+  ol
+    list-style-type: decimal
+  // Tables (guest folder: Wi-Fi passwords, emergency numbers, laundry) —
+  // not in Figma; plain rows with a thin walnut rule, wrapping in place.
+  table
+    @apply w-full mb-3 last:mb-0 border-collapse text-left
+    overflow-wrap: anywhere
+  th,
+  td
+    @apply py-2 pr-4 align-top border-b border-montela-walnut/20 last:pr-0
+  th
+    @apply font-bold
+
+// -- 'guide' variant (guest folder, template-parts/pages/guest-folder/
+// topics.php). Figma desktop 5895:18583: 72px from the title to the list
+// and 12px between questions (44 / 10 on the FAQ); open answers up to
+// 861px wide (cols 3–10 less 35 + 310px). Tablet and mobile as the FAQ.
+.section-faq--guide
+  .section-faq__list
+    @apply xl:mt-[72px] xl:gap-3
+  .section-faq__answer
+    @apply xl:max-w-[861px]

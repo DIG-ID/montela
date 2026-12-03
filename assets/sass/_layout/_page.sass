@@ -9,13 +9,10 @@
 // desktop. The Datenschutz and AGB desktop frames set it in 123px italic;
 // the tablet and mobile frames and the Impressum use the regular H1 — the
 // H1 is used for all three.
-.page-header
-  @apply flex items-end min-h-[256px] pb-14 bg-montela-sage text-montela-cream md:min-h-[384px] md:pb-[58px] xl:min-h-[600px] xl:pb-[151px]
-  .theme-container
-    @apply w-full
-
-.page-header__title
-  @apply col-span-full xl:col-start-2 xl:col-span-11
+// Layout in the PHP markup. Top padding (not in Figma): the header's height
+// (110 / 136px) + 22, so a title that wraps to three lines (320, 768 and
+// 1280px wide with "Digitale Gästemappe Hotel") grows the band instead of
+// running under the header (Bruno, 2026-12-03).
 
 // -- Editor content (template-parts/pages/page-content.php) --
 // Datenschutz / AGB: sections of an italic H2 (25/30, "H2" style), then

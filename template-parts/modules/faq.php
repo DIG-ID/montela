@@ -16,6 +16,8 @@
  *                        'title', 'text', 'button' (ACF link array) and 'items'
  *                        (rows with 'question' and 'answer'). For pages that
  *                        list several FAQ groups from a repeater (FAQ page).
+ * - variant (string)     Optional. 'guide': the guest folder's look — more
+ *                        room under the title and wider answers on desktop.
  *
  * @package montela
  * @subpackage Section
@@ -56,10 +58,12 @@ if ( ! $faq_items ) {
 	return;
 }
 
+$faq_variant = ( ! empty( $args['variant'] ) && 'guide' === $args['variant'] ) ? 'guide' : '';
+
 $faq_uid      = wp_unique_id( 'section-faq-' );
 $faq_title_id = $faq_uid . '-title';
 ?>
-<section class="section-faq"<?php echo $faq_title ? ' aria-labelledby="' . esc_attr( $faq_title_id ) . '"' : ''; ?>>
+<section class="section-faq<?php echo $faq_variant ? ' section-faq--' . esc_attr( $faq_variant ) : ''; ?>"<?php echo $faq_title ? ' aria-labelledby="' . esc_attr( $faq_title_id ) . '"' : ''; ?>>
 	<div class="theme-container">
 		<div class="theme-grid">
 			<div class="section-faq__head">

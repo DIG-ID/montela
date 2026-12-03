@@ -1086,6 +1086,56 @@ o cliente.
              _layout/_footer.sass.
   Estado     POR CONFIRMAR
 
+[2026-12-03] B33. Gästemappe — qual frame é qual página, e noindex
+  O quê      as duas páginas "Digitale Gästemappe" (Guest Folder Template).
+  Figma      dois frames sem nome de página: "internal use1" (5895:18575 /
+             23062 / 22747) e "internal use2" (5895:18653 / 23346 / 23260).
+  Feito      use1 → /gaestemappe/ (apartamentos: tem "Entsorgung"); use2 →
+             /gaestemappe-hotel/ (tem "Telefon", "Hygieneartikel",
+             "Wertgegenstände"). As duas com noindex no Yoast, fora dos menus.
+             O link "während den Rezeptions-Öffnungszeiten" vai para a Info &
+             Kontakt (no Figma aponta para o site antigo).
+  Porquê     o Figma não diz qual é qual; são páginas só para hóspedes.
+  Confirma   Daniel / cliente.
+  Onde       conteúdo das páginas no wp-admin (trocar os slugs se for ao
+             contrário); noindex no Yoast de cada página.
+  Estado     CONFIRMADA (2026-12-03, Bruno: use1 = desktop 18575, tablet
+             23062, mobile 22747; use2 = desktop 18653, tablet 23346, mobile
+             23260). A use2 é o Premium Stay (exportação do site antigo).
+             Noindex ainda por confirmar.
+
+[2026-12-03] B34. Gästemappe — tamanhos do texto da intro e da caixa
+  O quê      intro e caixa "Haben Sie Fragen?" da Gästemappe.
+  Figma      "Intro text" a 35/55 em desktop (30/40 tablet); caixa com 38px
+             por cima e 20 por baixo em tablet.
+  Feito      .body-intro (os tamanhos do tema: 20/36–22/38), como as outras
+             intros; caixa com 38px por cima e por baixo em tablet. O resto
+             como desenhado: 180px de padding na intro desktop, 96px até ao
+             texto (116 no Figma; 98 pedido pelo Bruno, gap-24), subtítulo 40/76.
+  Porquê     o tema desviou-se do 35/55 de propósito (1.49.2 / 1.52.3).
+  Confirma   designer.
+  Onde       assets/sass/_modules/_intro.sass, _pages/_guest-folder.sass.
+  Estado     POR CONFIRMAR
+
+[2026-12-03] B35. Gästemappe — conteúdo vindo do site antigo
+  O quê      respostas das duas páginas da Gästemappe.
+  Figma      só uma resposta aberta por tópico; as outras sem texto.
+  Feito      textos das exportações do site antigo (Desktop/montela-missing-
+             pages/gaestemappe*.html), pelo título da pergunta; sem as
+             fotos (o Figma não as tem). Os PDFs foram para a media library.
+             Links externos ficam no fim da resposta; os do montela.ch antigo
+             (check-in/out, fondue, frühstück) saíram; "#rezeption" → Info &
+             Kontakt. Títulos do Figma mantidos onde diferem: "Frühstück -
+             extravagant und regional…" (antigo "Frühstück direkt im
+             Apartment") e "Kissen & Bettdecken" (antigo "Kissen &
+             Bettwäsche", hotel). Brötchenservice e Kopien (apartamentos)
+             estão na exportação mas não no Figma: não entraram. As
+             palavras-passe do WLAN estão na página (como no site antigo).
+  Porquê     o Figma não tem os textos fechados; a folha não tem a Gästemappe.
+  Confirma   Daniel / cliente.
+  Onde       conteúdo das páginas no wp-admin.
+  Estado     POR CONFIRMAR
+
 ===============================================================================
 C. ERROS NO FIGMA
 ===============================================================================
@@ -1329,4 +1379,19 @@ Campos de cada nota:
              "Badezimmer" tem uma cama de solteiro.
   No site    cada ícone com o seu texto (Pedro, 11/11): Schlafzimmer = cama
              de casal, Badezimmer = chuveiro (Material Symbols "bathroom").
+  Estado     POR REPORTAR
+
+[2026-12-03] C26. Gästemappe — falta a caixa no tablet da use1
+  Frame      5895:23062 (internal use1, tablet).
+  Erro       a caixa "Haben Sie Fragen?" não está no frame (fica o espaço
+             vazio entre a intro e o primeiro tópico); a use2 tablet tem-na.
+  No site    a caixa, como na use2.
+  Estado     POR REPORTAR
+
+[2026-12-03] C27. Gästemappe use2 — texto da use1 no desktop
+  Frame      5895:18653 (internal use2, desktop).
+  Erro       intro com "Montela Holiday Stay" e caixa com "zu Ihrem Montela
+             Holiday Stay"; o tablet (23346) e o mobile (23260) da mesma
+             página dizem "Montela Premium Stay" e "zu Ihrem Aufenthalt".
+  No site    o texto do tablet / mobile (é o da exportação do site antigo).
   Estado     POR REPORTAR

@@ -35,3 +35,24 @@
 
 .section-intro__text
   @apply max-w-[276px] md:max-w-[603px] xl:w-full xl:max-w-[900px]
+
+// -- With a subtitle (Gästemappe — "intro-internal" in Figma: desktop
+// 5895:18581, tablet 5895:23139, mobile 5895:22828) --
+// Title and subtitle form an <hgroup>. Tablet and mobile: the same 192 /
+// 128px padding and 40px gaps as the plain intro, the subtitle in the H2
+// style (25/30 italic), as wide as the text. Desktop: the subtitle at 40/76
+// (72 from 1280 to 1535, with the title), straight under the title; 96px
+// down to the text (gap-24 — 116 in the frame, 98 asked by Bruno, 2026-12-03:
+// closest Tailwind step) and 180px padding (179 / 180 in the frame).
+.section-intro__heading
+  @apply flex flex-col items-center gap-10 xl:gap-0
+
+// Two classes: .title-h2 (_components, emitted after this partial) would
+// win the desktop size and leading back.
+.section-intro__heading .section-intro__subtitle
+  @apply max-w-[276px] md:max-w-[603px] xl:max-w-[899px] xl:tracking-[0.5px] xl:text-[2.5rem] xl:leading-[4.5rem] 2xl:leading-[4.75rem]
+
+.section-intro--subtitle
+  @apply xl:py-[180px]
+  .section-intro__content
+    @apply xl:gap-24

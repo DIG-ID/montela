@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.65.0] — 2026-12-03
+
+### Added
+- Guest Folder template ("Digitale Gästemappe") for the guests' information pages — holiday apartments and Premium Stay: title band, intro with a subtitle, "Haben Sie Fragen?" box and topics of questions and answers.
+- Intro: optional subtitle under the title.
+- FAQ answers accept bold text, links, lists and tables.
+
+### Changed
+- FAQ accordions: the question stays in place when an item opens; only the answer appears.
+
+### Fixed
+- Page title band (text pages, Impressum, guest folder): a title that wraps to three lines no longer runs under the header.
+
 ## [1.64.4] — 2026-11-30
 
 ### Fixed

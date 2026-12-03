@@ -1,0 +1,20 @@
+// Guest folder (page-templates/page-guest-folder.php) — the "Haben Sie
+// Fragen?" box (template-parts/pages/guest-folder/notice.php).
+// Figma: desktop 5895:18582, tablet 5895:23428, mobile 5895:22755.
+//
+//   Box     mobile: full width, walnut frame, 60 / 35px padding (text
+//           245px); tablet: full width, walnut, 38px top and 121px sides
+//           (text 460px — 20px at the bottom in the frame, made 38 to
+//           match the top); desktop: cols 3–10, sage frame, 71 / 93px
+//           padding (text 1020px)
+//   Text    centred, "Intro text" (.body-intro — the theme's sizes, not
+//           the frames' 35/55); the first line bold, the link underlined
+//   Below   128 / 192 / 192px to the first topic
+// Straight under the intro, as drawn: the intro's bottom padding is the gap.
+// Layout (columns, padding, margins, frame) is in the PHP markup; here only
+// what has no utility on the element: the editor's paragraphs and link.
+.section-guest-notice__box
+  a
+    @apply underline underline-offset-2 hover:no-underline
+  p
+    @apply mb-4 last:mb-0
