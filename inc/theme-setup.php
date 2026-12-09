@@ -139,3 +139,40 @@ function montela_mc4wp_formal_honeypot( $translation, $text ) {
 }
 
 add_filter( 'gettext_mailchimp-for-wp', 'montela_mc4wp_formal_honeypot', 10, 2 );
+
+/**
+ * Uses the alt text of the translated attachment on EN / FR pages.
+ *
+ * Image fields are copied between languages (WPML), so translated pages hold
+ * the German attachment ID and would print its German alt. WPML keeps a
+ * translated copy of each attachment; when that copy has its own alt text,
+ * it replaces the original's. An empty alt passed on purpose (decorative
+ * icons) is left alone.
+ *
+ * @since 1.65.2
+ *
+ * @param array   $attr       Image attributes.
+ * @param WP_Post $attachment The attachment.
+ * @return array
+ */
+function montela_translated_image_alt( $attr, $attachment ) {
+	if ( empty( $attr['alt'] ) || ! $attachment instanceof WP_Post ) {
+		return $attr;
+	}
+
+	$alt_lang = apply_filters( 'wpml_current_language', null );
+	if ( ! $alt_lang ) {
+		return $attr;
+	}
+
+	$alt_id = (int) apply_filters( 'wpml_object_id', $attachment->ID, 'attachment', false, $alt_lang );
+	if ( $alt_id && $alt_id !== $attachment->ID ) {
+		$alt_text = trim( wp_strip_all_tags( (string) get_post_meta( $alt_id, '_wp_attachment_image_alt', true ) ) );
+		if ( '' !== $alt_text ) {
+			$attr['alt'] = $alt_text;
+		}
+	}
+
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'montela_translated_image_alt', 10, 2 );

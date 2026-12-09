@@ -48,7 +48,6 @@ $card_class   = 'card-trip' . ( ! empty( $args['class'] ) ? ' ' . $args['class']
 				false,
 				array(
 					'class' => 'card-trip__img',
-					'alt'   => '',
 					'sizes' => $card_sizes,
 				)
 			);

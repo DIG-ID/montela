@@ -104,7 +104,6 @@ $strip_popup_id = $strip_uid . '-popup';
 // The plane is about one screen wide on desktop, three on mobile.
 $strip_image_attr = array(
 	'class'   => 'section-map-strip__image',
-	'alt'     => '',
 	'loading' => 'lazy',
 	'sizes'   => '(min-width: 1280px) 103vw, (min-width: 768px) 180vw, 300vw',
 );

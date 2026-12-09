@@ -72,7 +72,6 @@ $card_class = 'card-preview' . ( ! empty( $args['class'] ) ? ' ' . $args['class'
 				false,
 				array(
 					'class' => 'card-preview__img',
-					'alt'   => '',
 					'sizes' => $card_sizes,
 				)
 			);

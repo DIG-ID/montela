@@ -71,7 +71,6 @@ $card_title_tag = ( ! empty( $args['title_tag'] ) && in_array( $args['title_tag'
 				false,
 				array(
 					'class' => 'card-activity__img',
-					'alt'   => '',
 					'sizes' => '(min-width: 1280px) 403px, (min-width: 768px) 340px, 100vw',
 				)
 			);

@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.65.2] — 2026-12-09
+
+### Fixed
+- Hero, card, offer and map strip photos use the alt text from the media library instead of an empty one.
+- English and French pages show the image alt text of the translated media item.
+
 ## [1.65.1] — 2026-12-09
 
 ### Fixed

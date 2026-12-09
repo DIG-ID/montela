@@ -79,7 +79,6 @@ if ( ! $offers ) {
 						false,
 						array(
 							'class' => 'offer-card__img',
-							'alt'   => '',
 							'sizes' => '(min-width: 1280px) 50vw, 100vw',
 						)
 					);

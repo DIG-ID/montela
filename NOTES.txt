@@ -601,6 +601,21 @@ no ficheiro indicado em "No starter".
   No Montela .claude/rules/sass.md, _components/_typography.sass (1.63.10).
   Estado     POR PASSAR
 
+[2026-12-09] A29. Alt das imagens: do media library e na língua da página
+  Problema   Auditoria do cliente: alt vazio no hero, nos cards e no Map
+             strip (o tema forçava 'alt' => '' como "decorativo") e, nas
+             páginas EN / FR, o alt em alemão em todas as fotos — os campos
+             de imagem estão em "copy" no WPML e guardam o ID do anexo
+             alemão; o anexo traduzido existe, mas ninguém o lia.
+  Regra      "Fotos com conteúdo levam o alt do media library: não forçar
+             'alt' => '' (só ícones ao lado de texto). Com WPML, um filtro
+             wp_get_attachment_image_attributes troca o alt pelo do anexo
+             traduzido (wpml_object_id, 'attachment')."
+  No starter inc/theme-setup.php (o filtro) + .claude/rules/php.md (regra
+             do alt).
+  No Montela montela_translated_image_alt() em inc/theme-setup.php (1.65.2).
+  Estado     POR PASSAR
+
 ===============================================================================
 B. DECISÕES POR CONFIRMAR
 ===============================================================================

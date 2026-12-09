@@ -122,14 +122,13 @@ $hero_last = $hero_rendered ? array_key_last( $hero_rendered ) : 0;
 	<div class="section-hero__media anim-parallax" aria-hidden="true">
 		<?php
 		if ( $hero_image ) :
-			// Decorative background and the page's LCP element: empty alt, loaded eagerly.
+			// The page's LCP element: loaded eagerly. Alt from the media library (SEO; the wrapper is aria-hidden).
 			echo wp_get_attachment_image(
 				$hero_image,
 				'full',
 				false,
 				array(
 					'class'         => 'section-hero__img',
-					'alt'           => '',
 					'loading'       => 'eager',
 					'fetchpriority' => 'high',
 					'sizes'         => '100vw',
