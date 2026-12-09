@@ -403,3 +403,67 @@ function montela_apartment_box_text_style( $field ) {
 	return $field;
 }
 add_filter( 'acf/prepare_field/name=section_box_text_style', 'montela_apartment_box_text_style' );
+
+/**
+ * Page templates edited only through ACF that hold WYSIWYG fields.
+ *
+ * On these pages the block editor is switched off: TinyMCE editors inside
+ * ACF meta boxes can come up blank under the block editor (it moves the
+ * meta box area around after load, which reloads the editor iframes).
+ * None of these templates prints the post content.
+ *
+ * @since 1.65.1
+ *
+ * @return string[] Template file names, relative to the theme.
+ */
+function montela_classic_editor_templates() {
+	return apply_filters(
+		'montela_classic_editor_templates',
+		array(
+			'page-templates/page-arrival.php',
+			'page-templates/page-guest-folder.php',
+		)
+	);
+}
+
+/**
+ * Checks whether a post uses one of the classic-editor templates.
+ *
+ * @since 1.65.1
+ *
+ * @param WP_Post $post The post being edited.
+ * @return bool
+ */
+function montela_uses_classic_editor_template( $post ) {
+	return $post instanceof WP_Post && in_array( get_page_template_slug( $post ), montela_classic_editor_templates(), true );
+}
+
+/**
+ * Opens the classic edit screen for pages with a classic-editor template.
+ *
+ * @since 1.65.1
+ *
+ * @param bool    $use_block_editor Whether the block editor is used.
+ * @param WP_Post $post             The post being edited.
+ * @return bool
+ */
+function montela_disable_block_editor_for_templates( $use_block_editor, $post ) {
+	return montela_uses_classic_editor_template( $post ) ? false : $use_block_editor;
+}
+
+add_filter( 'use_block_editor_for_post', 'montela_disable_block_editor_for_templates', 10, 2 );
+
+/**
+ * Hides the (unused) content editor on those pages' classic edit screen.
+ *
+ * @since 1.65.1
+ *
+ * @param WP_Post $post The page being edited.
+ */
+function montela_hide_content_editor_for_templates( $post ) {
+	if ( montela_uses_classic_editor_template( $post ) ) {
+		remove_post_type_support( 'page', 'editor' );
+	}
+}
+
+add_action( 'add_meta_boxes_page', 'montela_hide_content_editor_for_templates' );

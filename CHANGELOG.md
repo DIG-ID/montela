@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.65.1] — 2026-12-09
+
+### Fixed
+- Arrival and guest folder pages open in the classic edit screen, so their rich-text fields no longer come up blank in the admin.
+
 ## [1.65.0] — 2026-12-03
 
 ### Added
