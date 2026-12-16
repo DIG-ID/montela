@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.M
 
 ---
 
+## [1.65.3] — 2026-12-16
+
+### Added
+- GitHub Actions release workflow: every `v*` tag publishes a release with `montela.zip` for the dig.id Theme Updater. Tags with a suffix (e.g. `-beta.1`) are pre-releases, for staging only.
+- `.distignore`: defines what stays out of the release zip.
+
 ## [1.65.2] — 2026-12-09
 
 ### Fixed

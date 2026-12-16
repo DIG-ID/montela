@@ -7,6 +7,8 @@
 # None of them is read by WordPress; several are internal notes that would
 # otherwise be publicly reachable under /wp-content/themes/montela/.
 /.claude                            export-ignore
+/.github                            export-ignore
+/.distignore                        export-ignore
 /.vscode                            export-ignore
 /.editorconfig                      export-ignore
 /.gitattributes                     export-ignore

@@ -1,0 +1,41 @@
+# Everything listed here is left OUT of the release zip (see .github/workflows/release.yml).
+# A leading slash means "only at the theme root".
+
+# Repo / tooling
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+.editorconfig
+.vscode
+.claude
+/dist-zip
+/dist/hot
+
+# Dependencies (composer only has dev deps; "npm ci" creates vendor/ through postinstall)
+node_modules
+/vendor
+/php-stubs
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+
+# Build config / sources compiled by Vite into dist/ (assets/images and assets/svg are used directly)
+/vite.config.mjs
+/tailwind.config.js
+/assets/sass
+/assets/js
+*.map
+
+# Dev docs / lint config
+/README.md
+/CHANGELOG.md
+/CLAUDE.md
+/SETUP.md
+/WORKFLOW.md
+/NOTES.txt
+/TODO.md
+/figma-architecture-analysis.txt
+/phpcs.xml.dist
